@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vyxi | Be first to know when we launch</title>
+<meta name="description" content="Vyxi: your life, fully lived. Get notified at launch and tell us if you'd like to help beta test.">
+<meta name="theme-color" content="#F0F4F8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1A2B4A;
+    --gold:#E8A020;
+    --washi:#F0F4F8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+    color:var(--indigo);
+    background:var(--washi);
+    min-height:100vh;
+    padding:env(safe-area-inset-top) 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  main{max-width:520px;margin:0 auto;text-align:center}
+  .logo{display:block;width:min(300px,78vw);height:auto;margin:20px auto 0}
+  .tagline{
+    font-family:'Dancing Script','Playfair Display',cursive;font-style:normal;font-weight:700;
+    color:#5C6F8F;font-size:1.45rem;line-height:1.1;letter-spacing:.01em;margin:-16px 0 22px
+  }
+  h1{
+    font-family:'Playfair Display',serif;font-weight:700;
+    font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.12;color:var(--indigo);margin-bottom:14px
+  }
+  h1 span{display:block}
+  h1 .gold{color:var(--gold);font-weight:700}
+  .sub{color:var(--indigo);font-size:1.12rem;font-weight:500;line-height:1.4;margin:0 auto 14px;max-width:420px}
+  .feat{list-style:none;text-align:left;max-width:380px;margin:0 auto 0}
+  .feat li{position:relative;padding-left:26px;margin:0 0 10px;font-size:1rem;line-height:1.45;color:var(--indigo)}
+  .feat li::before{content:"\25C6";position:absolute;left:2px;top:0;color:var(--gold);font-size:.85rem;line-height:1.7}
+  .form-wrap{width:100%;max-width:440px;margin:0 auto;overflow:hidden}
+  .form-wrap iframe{display:block;width:100%;min-height:640px;border:0;overflow:hidden;margin-top:-34px}
+  .fallback{margin-top:10px;font-size:.88rem;color:#5C6F8F}
+  .fallback a{color:var(--indigo)}
+  footer{margin-top:22px;font-size:.8rem;color:#5C6F8F}
+  footer a{color:#5C6F8F;text-decoration:none;border-bottom:1px solid rgba(92,111,143,.4)}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="vyxi-logo.png" alt="Vyxi" width="300" height="206">
+  <p class="tagline">Your life. Fully lived.</p>
+
+  <h1><span>Be first to know</span><span>when <b class="gold">Vyxi</b> launches</span></h1>
+  <p class="sub">The social bucket list for the life you're building.</p>
+  <ul class="feat">
+    <li>Browse curated experiences across travel, adventure, food, learning and more</li>
+    <li>Log what you've done, chase what you haven't, and fill in your world map</li>
+    <li>Collect pins and raise a pet that grows with every milestone</li>
+    <li>Share the moments with friends</li>
+  </ul>
+
+  <div class="form-wrap">
+    <!-- The "src" tag comes from the QR link (?src=...) and is passed into the form as a hidden field -->
+    <iframe id="vyxi-form" title="Vyxi launch signup" loading="eager" height="640" scrolling="no"></iframe>
+  </div>
+
+  <p class="fallback" id="fallback">Form not showing? <a id="fallback-link" href="https://tally.so/r/7X2E9L">Open it here</a>.</p>
+
+  <footer>&copy; 2026 Vyxi</footer>
+</main>
+
+<script>
+(function () {
+  var FORM = "https://tally.so/r/7X2E9L";
+  var params = new URLSearchParams(window.location.search);
+  // Keep the tag to safe characters and a sane length
+  var src = (params.get("src") || "direct").replace(/[^a-zA-Z0-9_\-]/g, "").slice(0, 40) || "direct";
+
+  var qs = "?src=" + encodeURIComponent(src) + "&hideTitle=1&dynamicHeight=1&transparentBackground=1";
+  var frame = document.getElementById("vyxi-form");
+  frame.setAttribute("data-tally-src", FORM + qs);
+  frame.setAttribute("src", FORM + qs);
+  document.getElementById("fallback-link").href = FORM + "?src=" + encodeURIComponent(src);
+
+  // Tally's helper script resizes the iframe to fit the form
+  var s = document.createElement("script");
+  s.src = "https://tally.so/widgets/embed.js";
+  s.async = true;
+  s.onload = function () { if (window.Tally) { window.Tally.loadEmbeds(); } };
+  document.body.appendChild(s);
+
+  // Backup resizer: if Tally reports its height, fit the frame to it (no inner scrollbar, no cut-off)
+  window.addEventListener("message", function (e) {
+    if (!e.origin || e.origin.indexOf("tally.so") === -1) return;
+    var d = e.data;
+    if (typeof d === "string") { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d || typeof d !== "object") return;
+    var h = d.height || (d.payload && d.payload.height);
+    if (typeof h === "number" && h > 200) { frame.style.height = Math.ceil(h) + "px"; frame.style.minHeight = "0"; }
+  });
+})();
+</script>
+</body>
+</html>
